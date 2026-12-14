@@ -336,7 +336,8 @@ export default function App() {
     <div className="bg-white text-black">
       <header className={`sticky top-0 z-20 bg-white transition-shadow duration-200 ${scrolled || caseOpenFlag ? 'shadow-[0_0_11.4px_rgba(0,0,0,.25)]' : ''}`}>
         <div className="mx-auto flex h-[clamp(48px,5vw,56px)] max-w-[1280px] items-center justify-between px-[6.4%] text-nav leading-none tracking-[.18em] sm:pr-[10.8%]">
-          <span>Ryan Javier</span><span>Resume</span>
+          <span>Ryan Javier</span>
+          <a href="/Ryan-Javier-Resume.pdf" target="_blank" rel="noopener noreferrer" className="hover:opacity-60 transition-opacity">Resume</a>
         </div>
       </header>
       <div className="overflow-x-clip">
