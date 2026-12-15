@@ -2,10 +2,14 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import AIResolver from './AIResolver'
 import Auroworld from './Auroworld'
 import CaseStudy from './CaseStudy'
+import ChineseCeramics from './ChineseCeramics'
+import ChoDaiZhe from './ChoDaiZhe'
 import CourseRegistration from './CourseRegistration'
+import InfoDesign from './InfoDesign'
 import MondrianGrid from './MondrianGrid'
+import WorkHomeEscape from './WorkHomeEscape'
 
-type CaseId = 'lingua' | 'airesolver' | 'auroworld' | 'course'
+type CaseId = 'lingua' | 'airesolver' | 'auroworld' | 'course' | 'chodai' | 'ceramics' | 'whe' | 'info'
 
 const greetings = [
   ['en', "Hi, I'm Ryan"],
@@ -262,6 +266,10 @@ export default function App() {
     if (window.location.hash === '#airesolver') return 'airesolver'
     if (window.location.hash === '#auroworld') return 'auroworld'
     if (window.location.hash === '#course-registration') return 'course'
+    if (window.location.hash === '#cho-dai-zhe') return 'chodai'
+    if (window.location.hash === '#color-culture-chemistry') return 'ceramics'
+    if (window.location.hash === '#work-home-escape') return 'whe'
+    if (window.location.hash === '#info-design') return 'info'
     return null
   })
   const [scrolled, setScrolled] = useState(false)
@@ -299,6 +307,10 @@ export default function App() {
       else if (window.location.hash === '#airesolver') setCaseOpen('airesolver')
       else if (window.location.hash === '#auroworld') setCaseOpen('auroworld')
       else if (window.location.hash === '#course-registration') setCaseOpen('course')
+      else if (window.location.hash === '#cho-dai-zhe') setCaseOpen('chodai')
+      else if (window.location.hash === '#color-culture-chemistry') setCaseOpen('ceramics')
+      else if (window.location.hash === '#work-home-escape') setCaseOpen('whe')
+      else if (window.location.hash === '#info-design') setCaseOpen('info')
       else setCaseOpen(null)
     }
     window.addEventListener('hashchange', sync)
@@ -310,7 +322,7 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    document.title = caseOpen === 'lingua' ? 'LINGUA' : caseOpen === 'airesolver' ? 'AI Resolver' : caseOpen === 'auroworld' ? 'AUROWORLD' : caseOpen === 'course' ? 'Course Registration portal' : roleTitles[role]
+    document.title = caseOpen === 'lingua' ? 'LINGUA' : caseOpen === 'airesolver' ? 'AI Resolver' : caseOpen === 'auroworld' ? 'AUROWORLD' : caseOpen === 'course' ? 'Course Registration portal' : caseOpen === 'chodai' ? 'Cho Dai Zhe' : caseOpen === 'ceramics' ? 'Color, Culture, and Chemistry' : caseOpen === 'whe' ? 'Work. Home. Escape.' : caseOpen === 'info' ? 'Story Through Numbers' : roleTitles[role]
   }, [caseOpen, role])
 
   const setRole = useCallback((next: Role) => {
@@ -321,7 +333,7 @@ export default function App() {
 
   const openCase = useCallback((id: CaseId) => {
     setCaseOpen(id)
-    const hash = id === 'lingua' ? '#lingua' : id === 'airesolver' ? '#airesolver' : id === 'auroworld' ? '#auroworld' : '#course-registration'
+    const hash = id === 'lingua' ? '#lingua' : id === 'airesolver' ? '#airesolver' : id === 'auroworld' ? '#auroworld' : id === 'chodai' ? '#cho-dai-zhe' : id === 'ceramics' ? '#color-culture-chemistry' : id === 'whe' ? '#work-home-escape' : id === 'info' ? '#info-design' : '#course-registration'
     const url = `${window.location.pathname}${window.location.search}`
     if (window.location.hash !== hash) history.pushState({ case: id }, '', `${url}${hash}`)
   }, [])
@@ -329,7 +341,7 @@ export default function App() {
   const closeCase = useCallback(() => {
     setCaseOpen(null)
     const url = `${window.location.pathname}${window.location.search}`
-    if (window.location.hash === '#lingua' || window.location.hash === '#airesolver' || window.location.hash === '#auroworld' || window.location.hash === '#course-registration') history.replaceState(null, '', url)
+    if (window.location.hash === '#lingua' || window.location.hash === '#airesolver' || window.location.hash === '#auroworld' || window.location.hash === '#course-registration' || window.location.hash === '#cho-dai-zhe' || window.location.hash === '#color-culture-chemistry' || window.location.hash === '#work-home-escape' || window.location.hash === '#info-design') history.replaceState(null, '', url)
   }, [])
 
   return (
@@ -383,6 +395,22 @@ export default function App() {
                     openCase('course')
                     return
                   }
+                  if (item.title === 'Cho Dai Zhe') {
+                    openCase('chodai')
+                    return
+                  }
+                  if (item.title === 'Color, Culture, and Chemistry') {
+                    openCase('ceramics')
+                    return
+                  }
+                  if (item.title === 'Work. Home. Escape.') {
+                    openCase('whe')
+                    return
+                  }
+                  if (item.title === 'Story Through Numbers') {
+                    openCase('info')
+                    return
+                  }
                   setProject(item)
                   dialog.current?.showModal()
                 }} />)}
@@ -396,9 +424,15 @@ export default function App() {
       {caseOpen === 'auroworld' && <Auroworld onClose={closeCase} />}
       {caseOpen === 'airesolver' && <AIResolver onClose={closeCase} />}
       {caseOpen === 'course' && <CourseRegistration onClose={closeCase} />}
+      {caseOpen === 'chodai' && <ChoDaiZhe onClose={closeCase} />}
+      {caseOpen === 'ceramics' && <ChineseCeramics onClose={closeCase} />}
+      {caseOpen === 'whe' && <WorkHomeEscape onClose={closeCase} />}
+      {caseOpen === 'info' && <InfoDesign onClose={closeCase} />}
       <dialog ref={dialog} aria-labelledby="project-title" className="m-auto w-[min(90%,36rem)] rounded-2xl p-7 shadow-xl backdrop:bg-black/55">
         <h2 id="project-title" className="text-dialog font-semibold text-[#005eab]">{project?.title}</h2>
-        <p className="mt-3 text-copy">{project?.description}</p>
+        <p className="mt-3 text-copy">
+          {project?.title === 'Brother 1618' ? 'Under construction.' : project?.description}
+        </p>
         <form method="dialog" className="mt-4"><button autoFocus className="min-h-11 rounded-full bg-[#005eab] px-5 text-white">Close</button></form>
       </dialog>
     </div>

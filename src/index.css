@@ -131,11 +131,37 @@
 .case-stat { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1; }
 .case-heading { font-size: clamp(1.45rem, 2.05vw, 2.15rem); line-height: 1.05; }
 .case-subheading, .case-caption { font-size: clamp(1.25rem, 2.5vw, 2rem); }
-.case-subtitle { font-size: clamp(1.15rem, 1.65vw, 1.6rem); margin-top: 1.65rem; letter-spacing: 0.03em; }
-.case-subheading, .case-subtitle, .case-caption, .case-meta dd, .case-link {
+.case-subtitle {
+  font-family: "Jost:Regular", sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.15rem, 1.65vw, 1.6rem);
+  margin-top: 1.65rem;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+}
+.case-eyebrow {
+  color: var(--blue);
+  font-family: "Jost:Regular", sans-serif;
+  font-weight: 400;
+  font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+  letter-spacing: 0.16em;
+  line-height: 1.25;
+  margin: 0;
+}
+.case-eyebrow + .case-title {
+  margin-top: 0.85rem;
+}
+.case-subheading, .case-caption, .case-meta dd, .case-link {
   font-family: "Jost:Medium", sans-serif;
   font-weight: 500;
   line-height: 1.15;
+}
+.graphic-case .case-caption {
+  writing-mode: horizontal-tb;
+  rotate: none;
+  font-family: "Jost:Regular", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.16em;
 }
 .case-deck { max-width: 22rem; margin-top: 1.4rem; letter-spacing: 0.01em; line-height: 1.35; }
 .case-copy, .case-link { font-size: clamp(0.95rem, 1.12vw, 1.125rem); }
@@ -870,6 +896,176 @@
 
   .art-overlay-copy-large {
     font-size: max(9px, 1.9cqw);
+  }
+}
+
+/* Information Design case study */
+.info-case .case-caption {
+  writing-mode: horizontal-tb;
+  rotate: none;
+}
+.info-cover {
+  background: #e8e4dc;
+  overflow: hidden;
+  aspect-ratio: 1197 / 720;
+  position: relative;
+}
+.info-cover-image,
+.info-cover .art-fallback {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.info-enter {
+  opacity: 0;
+  translate: 0 1.1rem;
+  transition:
+    opacity 720ms ease-out calc(var(--course-step, 0) * 110ms),
+    translate 820ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--course-step, 0) * 110ms);
+}
+.info-enter-wrap.is-in .info-enter {
+  opacity: 1;
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .info-enter {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
+
+/* Work. Home. Escape. case study */
+.whe-case .case-caption {
+  writing-mode: horizontal-tb;
+  rotate: none;
+}
+.whe-cover {
+  background: #dce8f5;
+  overflow: hidden;
+  aspect-ratio: 1197 / 720;
+  position: relative;
+}
+.whe-cover-image,
+.whe-cover .art-fallback {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.whe-enter {
+  opacity: 0;
+  translate: 0 1.1rem;
+  transition:
+    opacity 720ms ease-out calc(var(--course-step, 0) * 110ms),
+    translate 820ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--course-step, 0) * 110ms);
+}
+.whe-enter-wrap.is-in .whe-enter {
+  opacity: 1;
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .whe-enter {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
+
+/* Chinese Ceramics case study */
+.ceramics-case .case-caption {
+  writing-mode: horizontal-tb;
+  rotate: none;
+}
+.ceramics-cover {
+  background: #f3e6d8;
+  overflow: hidden;
+  aspect-ratio: 1197 / 720;
+  position: relative;
+}
+.ceramics-cover-image,
+.ceramics-cover .art-fallback {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.ceramics-page-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+@media (min-width: 900px) {
+  .ceramics-page-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.ceramics-enter {
+  opacity: 0;
+  translate: 0 1.1rem;
+  transition:
+    opacity 720ms ease-out calc(var(--course-step, 0) * 110ms),
+    translate 820ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--course-step, 0) * 110ms);
+}
+.ceramics-enter-wrap.is-in .ceramics-enter {
+  opacity: 1;
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ceramics-enter {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
+
+/* Cho Dai Zhe case study */
+.chodai-case .case-caption {
+  writing-mode: horizontal-tb;
+  rotate: none;
+}
+.chodai-cover {
+  background: #e8f0e4;
+  overflow: hidden;
+  aspect-ratio: 1197 / 720;
+  position: relative;
+}
+.chodai-cover-image,
+.chodai-cover .art-fallback {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.chodai-enter {
+  opacity: 0;
+  translate: 0 1.1rem;
+  transition:
+    opacity 720ms ease-out calc(var(--course-step, 0) * 110ms),
+    translate 820ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--course-step, 0) * 110ms);
+}
+.chodai-enter-wrap.is-in .chodai-enter {
+  opacity: 1;
+  translate: 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chodai-enter {
+    opacity: 1;
+    translate: none;
+    transition: none;
   }
 }
 
