@@ -49,17 +49,36 @@ const researchBlocks = [
 ] as const;
 
 const finalInsights = [
-  ["01", "Maybe I Was Wrong", "Students preferred a neutral brown over blue. Green and red accents handled actions, and the multi-window layout stayed open."],
+  ["", "Maybe I Was Wrong", "Students preferred a neutral brown over blue. Green and red accents handled actions, and the multi-window layout stayed open."],
 ] as const;
 
 const outcomes = [
-  ["usersurvey3.png", "Enrollment ease after redesign"],
-  ["usersurvey2.png", "Task completion speed after redesign"],
+  [
+    "usersurvey3.png",
+    "Enrollment ease after redesign",
+    "80% faster than expected, 20% much faster than expected",
+  ],
+  [
+    "usersurvey2.png",
+    "Task completion speed after redesign",
+    "10% of users surveyed said moderate easiness to figure out course enrollment, 70% easy, 20% very easy",
+  ],
 ] as const;
 
 const stats = [
-  ["80%", "completed tasks faster than expected"],
-  ["90%", "rated enrollment Easy or Very Easy"],
+  ["80%", "faster than expected"],
+  ["70%", "rated enrollment Easy"],
+] as const;
+
+const rankScores = [
+  ["Content", "2.5"],
+  ["Teaching", "1.6"],
+  ["Workload", "1.5"],
+  ["Difficulty", "1.4"],
+  ["Satisfaction", "1.0"],
+  ["Grading", "0.8"],
+  ["Job Oriented", "0.8"],
+  ["Would Recommend", "0.6"],
 ] as const;
 
 function Artwork({ file, alt, className = "", eager = false }: {
@@ -83,10 +102,17 @@ function InsightCards({ items }: { items: readonly (readonly [string, string, st
   return (
     <ol className={`grid gap-4 sm:gap-6 ${items.length > 1 ? "md:grid-cols-2" : ""}`}>
       {items.map(([number, title, body]) => (
-        <li key={title} className="case-card relative grid content-end px-[7%] pb-7 pt-24">
-          <span className="challenge-number absolute left-5 top-5" aria-hidden="true">{number}</span>
+        <li
+          key={title}
+          className={`case-card relative px-[clamp(1.25rem,3vw,2rem)] ${
+            number
+              ? "grid content-end pb-7 pt-24"
+              : "course-insight-plain py-[clamp(1.25rem,2.5vw,1.75rem)]"
+          }`}
+        >
+          {number ? <span className="challenge-number absolute left-5 top-5" aria-hidden="true">{number}</span> : null}
           <h3 className="case-subheading text-white">{title}</h3>
-          <p className="case-copy mt-3">{body}</p>
+          <p className="case-copy mt-3 max-w-3xl">{body}</p>
         </li>
       ))}
     </ol>
@@ -223,7 +249,7 @@ export default function CourseRegistration({ onClose }: { onClose: () => void })
               <div className="min-w-0">
                 <h1 className="case-title" id="course-project-heading">Course Registration portal</h1>
                 <p className="case-subtitle">Portal Redesign</p>
-                <p className="case-deck">Redesigning university course enrollment to cut student friction through research, prototyping, and validated design.</p>
+                <p className="case-deck">Redesigning the university course registration experience to reduce student friction and improve usability through user research, iterative prototyping, and user-centered design.</p>
               </div>
               <dl className="case-meta">
                 {[["ROLE", "UX RESEARCHER & UI DESIGNER"], ["DURATION", "3 MONTHS"], ["CLIENT", "SINGAPORE UNIVERSITY OF TECHNOLOGY AND DESIGN"]].map(([label, value]) => (
@@ -235,14 +261,9 @@ export default function CourseRegistration({ onClose }: { onClose: () => void })
             <Divider />
 
             <section className="space-y-8 sm:space-y-10" aria-labelledby="user-research">
-              <div className="case-card p-[clamp(0.875rem,2vw,2rem)]">
-                <h2 id="user-research" className="case-subheading text-white">Recreating an experience</h2>
-                <p className="case-copy mt-4 max-w-2xl">Turning a shared frustration into a better way to register for courses.</p>
-              </div>
-
               <div className={split}>
-                <Heading>Start With<br />The Friction</Heading>
-                <p className="case-copy">Two Singaporeans, two Hong Kongers, and one American. Despite our different backgrounds and experiences, we shared one frustration: navigating course registration.</p>
+                <Heading id="user-research">Start With<br />The Friction</Heading>
+                <p className="case-copy">Two Singaporeans, two Hong Kongers, and me, an American, all on one team. Despite our different backgrounds and experiences, we shared one frustration: navigating course registration. We first started at the existing portal.</p>
               </div>
 
               <figure data-enter className="course-enter-wrap course-old" aria-label="Legacy course registration interface with annotated pain points">
@@ -300,17 +321,52 @@ export default function CourseRegistration({ onClose }: { onClose: () => void })
 
             <section className="space-y-8 sm:space-y-10" aria-labelledby="lo-fi">
               <div>
-                <Heading id="lo-fi">A/B Testing</Heading>
-                <p className="case-copy mt-5 max-w-3xl">We prototyped a dual-panel layout: courses beside a live schedule that updates as sections are selected. Testing showed that users disliked a schedule hidden by default. Ranking what mattered when picking classes shaped what we surfaced in high fidelity.</p>
+                <Heading id="lo-fi">Testing what works</Heading>
+                <p className="case-copy mt-5 max-w-3xl">Through A/B testing, we compared two layout variations to determine which better supported students during course registration. One explored a dual-panel layout, pairing course listings with a live schedule that updated as sections were selected. Testing revealed that users preferred having their schedules visible by default rather than hidden behind an interaction. These findings informed our information hierarchy and shaped the final high-fidelity design.</p>
               </div>
+
               <div data-enter className="course-enter-wrap">
-                <div className="course-lofi-pair course-enter" aria-label="Lo-fi wireframe explorations">
-                  <div className="course-frame">
-                    <Artwork file="image8.png" alt="Lo-fi wireframe A — course list and schedule combined view" className="course-frame-image" />
+                <div className="course-ab-compare course-enter" aria-label="Design A collapsible schedule versus Design B tabbed schedule">
+                  <figure className="course-ab-option">
+                    <figcaption className="course-ab-label">Design A — Collapsible schedule</figcaption>
+                    <div className="course-ab-pair">
+                      <div className="course-frame">
+                        <Artwork file="DesignA1.png" alt="Design A — course list with schedule collapsed" className="course-frame-image" />
+                      </div>
+                      <div className="course-frame">
+                        <Artwork file="DesignA2.png" alt="Design A — course list with schedule drawer expanded" className="course-frame-image" />
+                      </div>
+                    </div>
+                  </figure>
+                  <figure className="course-ab-option">
+                    <figcaption className="course-ab-label">Design B — Tabbed course and schedule</figcaption>
+                    <div className="course-ab-pair">
+                      <div className="course-frame">
+                        <Artwork file="designB-course.png" alt="Design B — Course tab with section selection" className="course-frame-image" />
+                      </div>
+                      <div className="course-frame">
+                        <Artwork file="designB-schedule.png" alt="Design B — Schedule tab with weekly grid" className="course-frame-image" />
+                      </div>
+                    </div>
+                  </figure>
+                </div>
+              </div>
+
+              <div className="course-rank-block">
+                <p className="case-copy max-w-3xl">Testing asked students to rank what they found most important to their course selection decisions.</p>
+                <div className="case-card course-rank-card mt-6 p-[clamp(0.875rem,2vw,2rem)]">
+                  <div className="course-rank-head">
+                    <span>Label</span>
+                    <span>Score</span>
                   </div>
-                  <div className="course-frame">
-                    <Artwork file="image30.png" alt="Lo-fi wireframe B — conflict notice and collapsed schedule" className="course-frame-image" />
-                  </div>
+                  <ul className="course-rank-list">
+                    {rankScores.map(([label, score]) => (
+                      <li key={label}>
+                        <span>{label}</span>
+                        <span>{score}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             </section>
@@ -318,12 +374,10 @@ export default function CourseRegistration({ onClose }: { onClose: () => void })
             <Divider />
 
             <section className="space-y-8 sm:space-y-12" aria-labelledby="final-design">
-              <div className={split}>
-                <Heading id="final-design">One Screen.<br />No Surprises.</Heading>
-                <p className="case-copy">Browsing, section selection, and schedule visualization live together. Conflicts surface immediately instead of after submit.</p>
+              <div>
+                <Heading id="final-design">The Final Design:<br />One Screen. No Surprises.</Heading>
+                <p className="case-copy mt-5 max-w-3xl">Rather than forcing students to switch between tabs or expand and collapse panels, we brought everything into one unified view. Course browsing, section selection, and schedule visualization now live side by side, allowing students to make informed decisions and spot scheduling conflicts in real time.</p>
               </div>
-
-              <InsightCards items={finalInsights} />
 
               <article className={`${grid} md:items-center`}>
                 <div data-enter className="course-enter-wrap">
@@ -333,47 +387,67 @@ export default function CourseRegistration({ onClose }: { onClose: () => void })
                 </div>
                 <div>
                   <Heading>Filters, Calendar,<br />And Cart</Heading>
-                  <p className="case-copy mt-5">Pillar and Term filters, a live weekly calendar, and enrolled courses share one screen so students can plan before committing.</p>
+                  <p className="case-copy mt-5">Pillar, Term, and schedule filters tailored to the university context, a live weekly calendar, and enrolled courses share one screen so students can plan before committing.</p>
                 </div>
               </article>
 
-              <figure data-enter className="course-enter-wrap space-y-3">
-                <div className="course-frame course-enter">
-                  <Artwork file="Step_1A_Computer_Vision.png" alt="Final UI — course detail with student reviews and section selection" className="course-frame-image" />
+              <article className={`${grid} md:items-center`}>
+                <div>
+                  <Heading>Course<br />Information</Heading>
+                  <p className="case-copy mt-5">Ratings surface shared class sentiment, a Friends feature helps students enroll together, Add to Cart supports an enroll-all flow, and Enroll offers a quick enroll from the page.</p>
                 </div>
-                <figcaption className="case-caption text-center">Ratings, sections, and a live schedule panel</figcaption>
-              </figure>
+                <div data-enter className="course-enter-wrap">
+                  <div className="course-frame course-enter">
+                    <Artwork file="Step_1A_Computer_Vision.png" alt="Final UI — course detail with ratings, friends, cart, and enroll actions" className="course-frame-image" />
+                  </div>
+                </div>
+              </article>
+
+              <InsightCards items={finalInsights} />
             </section>
 
             <Divider />
 
             <section className="space-y-8 sm:space-y-10" aria-labelledby="outcomes">
-              <div className={split}>
-                <Heading id="outcomes">From Hard<br />To Easy</Heading>
-                <p className="case-copy">Follow-up surveys measured speed and clarity against the original system.</p>
-              </div>
+              <Heading id="outcomes">Validating our final design</Heading>
 
               <div className={grid}>
-                {outcomes.map(([file, caption], index) => (
+                {outcomes.map(([file, title, detail], index) => (
                   <figure key={file} data-enter className="course-enter-wrap space-y-3">
                     <div className="course-frame course-enter bg-white" style={{ ["--course-step" as string]: index }}>
-                      <Artwork file={file} alt={caption} className="course-frame-image object-contain" />
+                      <Artwork file={file} alt={title} className="course-frame-image object-contain" />
                     </div>
-                    <figcaption className="case-caption text-center">{caption}</figcaption>
+                    <figcaption className="space-y-2 text-center">
+                      <p className="case-caption">{title}</p>
+                      <p className="case-copy">{detail}</p>
+                    </figcaption>
                   </figure>
                 ))}
               </div>
 
-              <ul className="grid gap-4 sm:grid-cols-2 sm:gap-6">
+              <div className="course-outcome-callouts">
                 {stats.map(([number, label]) => (
-                  <li key={number} className="case-card relative grid content-end px-[7%] pb-7 pt-20">
+                  <div key={number} className="case-card course-outcome-stat px-[clamp(1.25rem,3vw,2rem)] py-[clamp(1.25rem,2.5vw,1.75rem)]">
                     <p className="case-stat">{number}</p>
                     <p className="case-copy mt-3">{label}</p>
-                  </li>
+                  </div>
                 ))}
-              </ul>
+                <div className="case-card course-outcome-insight course-insight-plain px-[clamp(1.25rem,3vw,2rem)] py-[clamp(1.25rem,2.5vw,1.75rem)]">
+                  <h3 className="case-subheading text-white">Validating Our Solution</h3>
+                  <p className="case-copy mt-3 max-w-3xl">84% once rated enrollment difficult. After the redesign, 90% called it easy — driven by live schedule feedback and clear conflict handling.</p>
+                </div>
+              </div>
 
-              <InsightCards items={[["01", "Validating Our Solution", "84% once rated enrollment difficult. After the redesign, 90% called it easy — driven by live schedule feedback and clear conflict handling."]]} />
+              <div className="course-report">
+                <p className="case-caption text-center">Report on our process, our design, and our findings</p>
+                <div className="course-pdf-frame mt-5">
+                  <iframe
+                    title="Report on our process, our design, and our findings"
+                    src={`${assets}/UIUX_Report1.pdf#view=FitH`}
+                    className="course-pdf"
+                  />
+                </div>
+              </div>
             </section>
 
             <footer className="pb-4 text-center">

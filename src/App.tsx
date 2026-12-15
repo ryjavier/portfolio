@@ -46,7 +46,7 @@ const projects: Project[] = [
   { ...wideDetails, title: 'LINGUA' },
   { title: 'AUROWORLD', heading: 'Senior focused langauge learning platform', role: 'PRODUCT DESIGNER', description: 'Creating a language learning platform with accessibility and senior users at its heart', tags: ['UX', 'ACCESSIBILITY', 'COMPETITIVE ANALYSIS'], wide: false },
   { title: 'AI Resolver', heading: 'AI-Integrated E-learning Platform', role: 'PRODUCT DESIGNER', description: 'Integrating AI into modern education', tags: ['UX', 'USEABILITY', 'ARTIFICIAL INTELLIGENCE'], wide: false },
-  { title: 'COURSE REGISTRATION PORTAL', heading: 'Course Registration Portal Redesign', role: 'UX RESEARCHER AND UI DESIGNER', description: 'Redesigning the university course registration experience to reduce student friction and improve usability through user research, iterative prototyping, and user-centered design.', tags: ['UX', 'USER RESEARCH', 'PROTOTYPING'], wide: true },
+  { title: 'COURSE REGISTRATION PORTAL', heading: 'Course Registration Portal Redesign', role: 'UX RESEARCHER AND UI DESIGNER', description: 'Reimagining the Student Enrollment Experience', tags: ['UX', 'USER RESEARCH', 'PROTOTYPING'], wide: true },
 ]
 
 const aiThumbLayers = [
